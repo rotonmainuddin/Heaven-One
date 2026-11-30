@@ -1,0 +1,6 @@
+{
+  "name": "HEAVEN ONE — 3D Streetwear Studio",
+  "description": "Interactive 3D drop-shoulder & acid-wash t-shirt storefront for HEAVEN ONE (facebook.com/heaven1one) with 3D WebGL garment studio, automated size recommender, bKash/Nagad/bank checkout, personalized rotation, and live admin analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
