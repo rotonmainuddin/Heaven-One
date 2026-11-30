@@ -663,7 +663,7 @@ export const RunwayRingCarousel: React.FC<RunwayRingCarouselProps> = ({
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-white p-1 shrink-0">
                   <img
-                    src="/assets/aistudio/image_e49812c9.png"
+                    src="./assets/aistudio/image_e49812c9.png"
                     alt="HEAVEN ONE"
                     className="h-full w-full object-contain"
                   />

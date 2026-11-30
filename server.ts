@@ -526,10 +526,12 @@ async function startServer() {
       /^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/.test(rawImage);
     const imagePreset =
       rawImage.startsWith('/src/assets/images/') ||
+      rawImage.startsWith('./src/assets/images/') ||
       rawImage.startsWith('/assets/aistudio/') ||
+      rawImage.startsWith('./assets/aistudio/') ||
       isSafeDataImage
         ? rawImage
-        : '/src/assets/images/heaven_acid_obsidian_tee_1796047146189.jpg';
+        : './src/assets/images/heaven_acid_obsidian_tee_1796047146189.jpg';
 
     if (name.length < 3) {
       res.status(400).json({ error: 'Product name must be at least 3 characters.' });

@@ -27,23 +27,23 @@ const SIZES: GarmentSize[] = ['S', 'M', 'L', 'XL', 'XXL'];
 const IMAGE_PRESETS = [
   {
     label: 'Obsidian Acid-Wash Studio',
-    url: '/src/assets/images/heaven_acid_obsidian_tee_1796047146189.jpg',
+    url: './src/assets/images/heaven_acid_obsidian_tee_1796047146189.jpg',
   },
   {
     label: 'Dune Calligraphy Drop',
-    url: '/src/assets/images/heaven_calligraphy_sand_tee_1796047147064.jpg',
+    url: './src/assets/images/heaven_calligraphy_sand_tee_1796047147064.jpg',
   },
   {
     label: 'Olive Heavy Puff Crest',
-    url: '/src/assets/images/heaven_olive_heavy_tee_1796047147255.jpg',
+    url: './src/assets/images/heaven_olive_heavy_tee_1796047147255.jpg',
   },
   {
     label: 'Crimson Vintage Wash',
-    url: '/src/assets/images/heaven_crimson_wash_tee_1796047147589.jpg',
+    url: './src/assets/images/heaven_crimson_wash_tee_1796047147589.jpg',
   },
   {
     label: 'Dhaka Model Lookbook',
-    url: '/src/assets/images/heaven_model_lookbook_hero_1796047148868.jpg',
+    url: './src/assets/images/heaven_model_lookbook_hero_1796047148868.jpg',
   },
 ];
 
@@ -203,7 +203,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <div className="flex items-center gap-4">
           <span className="flex h-12 w-12 items-center justify-center rounded-sm bg-white p-1 shrink-0">
             <img
-              src="/assets/aistudio/image_e49812c9.png"
+              src="./assets/aistudio/image_e49812c9.png"
               alt="HEAVEN ONE"
               className="h-full w-full object-contain"
             />

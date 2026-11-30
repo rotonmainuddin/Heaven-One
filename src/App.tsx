@@ -9,6 +9,7 @@ import { Navbar } from './components/Navbar';
 import { RunwayRingCarousel } from './components/RunwayRingCarousel';
 import { SizeRecommender } from './components/SizeRecommender';
 import { WinterCollectionRing } from './components/WinterCollectionRing';
+import { INITIAL_PRODUCTS } from './data/defaultCatalog';
 import type {
   CartItem,
   GarmentSize,
@@ -33,11 +34,15 @@ function getOrCreateVisitorId(): string {
 
 export default function App() {
   const [visitorId] = useState<string>(() => getOrCreateVisitorId());
-  const [products, setProducts] = useState<Product[]>([]);
-  const [focusedProductId, setFocusedProductId] = useState<string>('');
+  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
+  const [focusedProductId, setFocusedProductId] = useState<string>(
+    INITIAL_PRODUCTS[0]?.id || ''
+  );
   const [visitorProfile, setVisitorProfile] = useState<VisitorProfile | null>(null);
-  const [recommendations, setRecommendations] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [recommendations, setRecommendations] = useState<Product[]>(
+    INITIAL_PRODUCTS.slice(0, 3)
+  );
+  const [loading, setLoading] = useState(false);
 
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
@@ -81,18 +86,27 @@ export default function App() {
         fetch('/api/products'),
         fetch('/api/personalization', { headers }),
       ]);
-      const prodData = await prodRes.json();
-      const persData = await persRes.json();
 
-      if (Array.isArray(prodData.products)) {
-        setProducts(prodData.products);
-        setFocusedProductId((prev) => {
-          if (prev && prodData.products.some((p: Product) => p.id === prev)) return prev;
-          return prodData.products[0]?.id || '';
-        });
+      if (prodRes.ok && prodRes.headers.get('content-type')?.includes('application/json')) {
+        const prodData = await prodRes.json();
+        if (Array.isArray(prodData.products) && prodData.products.length > 0) {
+          setProducts(prodData.products);
+          setFocusedProductId((prev) => {
+            if (prev && prodData.products.some((p: Product) => p.id === prev)) return prev;
+            return prodData.products[0]?.id || '';
+          });
+        }
       }
-      if (persData.profile) setVisitorProfile(persData.profile);
-      if (Array.isArray(persData.recommendations)) setRecommendations(persData.recommendations);
+
+      if (persRes.ok && persRes.headers.get('content-type')?.includes('application/json')) {
+        const persData = await persRes.json();
+        if (persData.profile) setVisitorProfile(persData.profile);
+        if (Array.isArray(persData.recommendations) && persData.recommendations.length > 0) {
+          setRecommendations(persData.recommendations);
+        }
+      }
+    } catch {
+      // Static hosting fallback keeps INITIAL_PRODUCTS active
     } finally {
       setLoading(false);
     }
@@ -123,6 +137,30 @@ export default function App() {
   const trackProductView = useCallback(
     async (product: Product) => {
       setFocusedProductId(product.id);
+      setVisitorProfile((prev) => {
+        const base: VisitorProfile = prev || {
+          visitorId,
+          viewedProductIds: [],
+          preferredCategories: {},
+          preferredColors: [],
+          sizeProfile: null,
+        };
+        return {
+          ...base,
+          viewedProductIds: [
+            product.id,
+            ...base.viewedProductIds.filter((id) => id !== product.id),
+          ].slice(0, 10),
+          preferredCategories: {
+            ...base.preferredCategories,
+            [product.category]: (base.preferredCategories[product.category] || 0) + 1,
+          },
+          preferredColors: [
+            product.colorName,
+            ...base.preferredColors.filter((c) => c !== product.colorName),
+          ].slice(0, 6),
+        };
+      });
       try {
         const headers: Record<string, string> = {
           'Content-Type': 'application/json',
@@ -134,8 +172,10 @@ export default function App() {
           headers,
           body: JSON.stringify({ productId: product.id }),
         });
-        const data = await res.json();
-        if (data.profile) setVisitorProfile(data.profile);
+        if (res.ok && res.headers.get('content-type')?.includes('application/json')) {
+          const data = await res.json();
+          if (data.profile) setVisitorProfile(data.profile);
+        }
       } catch {
         // non-blocking telemetry
       }
@@ -269,7 +309,7 @@ export default function App() {
               <div className="flex flex-col items-center text-center space-y-4">
                 <span className="flex h-16 w-16 items-center justify-center rounded-sm bg-white p-1.5">
                   <img
-                    src="/assets/aistudio/image_e49812c9.png"
+                    src="./assets/aistudio/image_e49812c9.png"
                     alt="HEAVEN ONE"
                     className="h-full w-full object-contain"
                   />
@@ -334,7 +374,7 @@ export default function App() {
                   <div className="flex items-center gap-4">
                     <span className="flex h-14 w-14 items-center justify-center rounded-sm bg-white p-1.5 shrink-0">
                       <img
-                        src="/assets/aistudio/image_e49812c9.png"
+                        src="./assets/aistudio/image_e49812c9.png"
                         alt="HEAVEN ONE"
                         className="h-full w-full object-contain"
                       />
@@ -393,7 +433,7 @@ export default function App() {
           <div className="flex items-center gap-3.5">
             <span className="flex h-11 w-11 items-center justify-center rounded-sm bg-white p-1 shrink-0">
               <img
-                src="/assets/aistudio/image_e49812c9.png"
+                src="./assets/aistudio/image_e49812c9.png"
                 alt="HEAVEN ONE"
                 className="h-full w-full object-contain"
               />

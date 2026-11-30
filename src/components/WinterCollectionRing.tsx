@@ -286,7 +286,7 @@ export const WinterCollectionRing: React.FC<WinterCollectionRingProps> = ({
             <div className="flex items-center gap-4">
               <div className="flex h-16 w-16 items-center justify-center rounded-sm bg-white p-1.5 shrink-0 shadow-md">
                 <img
-                  src="/assets/aistudio/image_e49812c9.png"
+                  src="./assets/aistudio/image_e49812c9.png"
                   alt="HEAVEN ONE emblem"
                   className="h-full w-full object-contain"
                 />
@@ -671,7 +671,7 @@ export const WinterCollectionRing: React.FC<WinterCollectionRingProps> = ({
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-white p-1 shrink-0">
                   <img
-                    src="/assets/aistudio/image_e49812c9.png"
+                    src="./assets/aistudio/image_e49812c9.png"
                     alt="HEAVEN ONE"
                     className="h-full w-full object-contain"
                   />

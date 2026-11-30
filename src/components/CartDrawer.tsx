@@ -46,7 +46,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           <div className="flex items-center gap-3">
             <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-white p-0.5 shrink-0">
               <img
-                src="/assets/aistudio/image_e49812c9.png"
+                src="./assets/aistudio/image_e49812c9.png"
                 alt="HEAVEN ONE"
                 className="h-full w-full object-contain"
               />

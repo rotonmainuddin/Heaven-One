@@ -41,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           <span className="flex h-11 w-11 items-center justify-center rounded-sm bg-white p-1 shrink-0">
             <img
-              src="/assets/aistudio/image_e49812c9.png"
+              src="./assets/aistudio/image_e49812c9.png"
               alt="HEAVEN ONE"
               className="h-full w-full object-contain"
             />
